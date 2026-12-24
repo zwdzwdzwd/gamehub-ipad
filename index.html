@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0d1117">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="单机游戏">
+<title>单机游戏</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="app"></div>
+<div id="toast"></div>
+
+<!-- 核心壳 -->
+<script src="js/core.js"></script>
+
+<!-- 游戏（顺序即首页排序；每个文件调用 registerGame 注册） -->
+<script src="js/games/tetris.js"></script>
+<script src="js/games/snake.js"></script>
+<script src="js/games/gomoku.js"></script>
+<script src="js/games/xiangqi.js"></script>
+<script src="js/games/tank.js"></script>
+<script src="js/games/mahjong.js"></script>
+<script src="js/games/g2048.js"></script>
+<script src="js/games/minesweeper.js"></script>
+<script src="js/games/sudoku.js"></script>
+<script src="js/games/sokoban.js"></script>
+<script src="js/games/memory.js"></script>
+<script src="js/games/breakout.js"></script>
+
+<!-- PWA：Safari「添加到主屏幕」后，离线也能从桌面启动 -->
+<script>
+(function () {
+  if (!('serviceWorker' in navigator)) return;
+  var isLocal = location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+  if (!isLocal) return;
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./sw.js', { scope: './' })
+      .then(function () { return navigator.serviceWorker.ready; })
+      .then(function () { document.documentElement.setAttribute('data-offline-ready', '1'); })
+      .catch(function (err) { console.warn('Service worker registration failed', err); });
+  });
+})();
+</script>
+</body>
+</html>
